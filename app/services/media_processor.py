@@ -1,5 +1,5 @@
 """
-Media Processing Service for image and video processing
+Media Processing Service for image and video processing..
 """
 
 import os
