@@ -1,0 +1,84 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# Test files
+test_*.py
+*_test.py
+tests/
+
+# Development files
+fix_*.py
+quick_fix.sh
+setup_env.py
+start_service.py
+MANUAL_*.md
+README_SETUP.md
+
+# Local environment files
+.env
+.env.local
+.env.development
+.env.test
+
+# Credentials (should be mounted as secrets)
+google-credentials.json
+*.json
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp 

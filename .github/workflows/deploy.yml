@@ -1,0 +1,52 @@
+name: Deploy Media Service to GCP
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+      - name: Set up gcloud SDK
+        uses: google-github-actions/setup-gcloud@v1
+        with:
+          project_id: animated-bay-442014-s2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker
+
+      - name: Build and push Docker image
+        run: |
+          IMAGE=gcr.io/animated-bay-442014-s2/media-service
+          docker build -t $IMAGE .
+          docker push $IMAGE
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy media-service \
+            --image gcr.io/animated-bay-442014-s2/media-service \
+            --platform managed \
+            --region asia-south1 \
+            --allow-unauthenticated \
+            --memory 2Gi \
+            --cpu 2 \
+            --timeout 300 \
+            --concurrency 80 \
+            --max-instances 10 \
+            --port 8080 \
+            --set-env-vars "ENV=prod" \
+            --set-env-vars "GOOGLE_CLOUD_PROJECT=animated-bay-442014-s2" \
+            --set-env-vars "GCS_BUCKET=content-house-store" \
+            --set-env-vars "OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}" \
+            --set-env-vars "PERSPECTIVE_API_KEY=${{ secrets.PERSPECTIVE_API_KEY }}" \
+            --set-env-vars "GOOGLE_TRANSLATION_API_KEY=${{ secrets.GOOGLE_TRANSLATION_API_KEY }}" 
